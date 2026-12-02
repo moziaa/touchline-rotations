@@ -45,3 +45,9 @@ Keep the core dependency-free. Add regression tests for scheduling or validation
 ## Spreadsheet export
 
 `--csv` writes one row per available player per segment with segment number, start/end minutes, nickname, and Field/Bench status. Absent players are omitted. It cannot be combined with `--json`. CSV shortages are reported on stderr and still produce exit code 1, so warning text never contaminates the table. Nicknames beginning with `=`, `+`, `-`, or `@` (including after whitespace) receive a leading apostrophe to keep them as text when opened in spreadsheet software; this may be visible in some importers. Commas and quotation marks are escaped with Python's standard CSV writer. Review import settings when using any spreadsheet application.
+
+## Local browser roster editor
+
+Run `python serve.py` and open **http://127.0.0.1:8766**. Replace the fictional nicknames, set field capacity and segment lengths, then choose **Build rotations**. Each roster line accepts a nickname alone (available all match), or `nickname,first segment,last segment`. Use CSV quotes around nicknames containing commas. Edit and submit again to recalculate; inputs remain in the form. Use the browser's Print command for the match sheet; the editor is hidden when printing.
+
+The editor uses the existing rotation engine, including shortage warnings. It recalculates the whole match and does not preserve played segments or assign positions. It requires a local Python server, not a hosted site. It binds only to 127.0.0.1, serves no files, and does not save or log roster submissions. Form values are sent locally by POST rather than placed in URLs. Browser form restoration may retain values; use nicknames and close the tab after use. Ctrl+C stops the server. If port 8766 is occupied, stop the other local service or use the CLI.
