@@ -2,7 +2,7 @@
 
 Less sideline arithmetic, more coaching. A small, offline soccer rotation planner that suggests who plays each segment and shows planned minutes.
 
-Includes a Python scheduling engine, printable text plans, and an offline HTML match sheet. Interactive roster editing and position constraints are planned; they are not implemented yet.
+Includes a Python scheduling engine, printable text plans, and an offline HTML match sheet. A local browser roster editor is included; position constraints remain planned.
 
 ## Try it
 
@@ -17,7 +17,7 @@ python3 match_sheet.py example.json match-sheet.html
 python3 -m unittest -v
 ```
 
-Open match-sheet.html in your browser for rotation cards and playing-time bars; use Print to print or save as PDF. The output must be a new file to avoid overwriting an existing plan. The HTML has no external assets or scripts. Browser rendering and print layout have not yet been visually verified. Print match-plan.txt from any text editor. Example nicknames are fictional. Keep real rosters on your own device; the tool sends no data anywhere.
+Open match-sheet.html in your browser for rotation cards and playing-time bars; use Print to print or save as PDF. The output must be a new file to avoid overwriting an existing plan. The HTML has no external assets or scripts. The local editor has been checked in a desktop browser; physical printing and pagination have not been verified. Print match-plan.txt from any text editor. Example nicknames are fictional. Keep real rosters on your own device; the tool sends no data anywhere.
 
 ## Roster format
 
